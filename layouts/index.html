@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ .Site.Title }} — pure-Go delta synchronization</title>
-<meta name="description" content="Pure-Go, cgo-free building blocks for delta synchronization: zsync2, rdiff, zchunk, vcdiff and bita.">
+<meta name="description" content="Pure-Go, cgo-free building blocks for delta synchronization: zsync2, rdiff, zchunk, vcdiff, bita and seqdiff.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 {{ partial "styles.html" . }}
 {{/* The template's own rules for what <main> holds, kept for it alone (class legacy),
@@ -52,7 +52,7 @@
       <article class="card">
         <h3><code>{{ .name }}</code></h3>
         <p>{{ .blurb }}</p>
-        <div class="ref">interoperates with <strong>{{ .ref }}</strong></div>
+        <div class="ref">{{ if .library }}checked against{{ else }}interoperates with{{ end }} <strong>{{ .ref }}</strong></div>
         <div class="links">
           <a href="{{ .docs }}">Docs →</a>
           <a href="{{ .repo }}">Source ↗</a>
@@ -60,7 +60,7 @@
       </article>
       {{ end }}
     </section>
-    <p class="principles">Each tool is verified byte-for-byte against its reference implementation.</p>
+    <p class="principles">Each tool is verified byte-for-byte against its reference implementation; seqdiff, a library with no wire format, is checked against an independent dynamic-programming oracle.</p>
     </div></main>
 
   <footer><div class="wrap"><span>{{ if not (partial "mantra-on.html" $) }}BSD-3-Clause · {{ end }}<a href="https://github.com/go-deltasync">github.com/go-deltasync</a></span></div></footer>
