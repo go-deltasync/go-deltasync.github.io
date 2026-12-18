@@ -49,7 +49,8 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
 [[params.tools]]
   name = "seqdiff"
   blurb = "Edit scripts for any sequence: Myers, patience, weighted alignment."
-  ref = "GNU diff"
+  library = true
+  ref = "an independent dynamic-programming oracle"
   docs = "/docs/latest/seqdiff/"
   repo = "https://github.com/go-deltasync/seqdiff"
 
